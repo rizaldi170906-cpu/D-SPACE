@@ -2,11 +2,18 @@
 /* TAMPILAN HALAMAN */
 /* ========================= */
 
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
 body {
     font-family: Arial, sans-serif;
     background-color: #f5f5f5;
     margin: 0;
     padding: 0;
+    overflow-x: hidden;
 }
 
 /* Kotak utama */
@@ -30,7 +37,7 @@ header {
 
 /* Judul D-SPACE */
 header h1 {
-    font-size: 32px;
+    font-size: clamp(24px, 4vw, 32px);
     margin: 0;
     letter-spacing: 3px;
     font-weight: bold;
@@ -39,7 +46,10 @@ header h1 {
 
 /* Menu navigasi */
 nav {
-    text-align: center;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 10px;
     padding: 12px 15px;
     background-color: #7d1a21;
     border-bottom: 2px solid #5a1116;
@@ -51,7 +61,6 @@ nav a {
     background-color: transparent;
     border: none;
     padding: 10px 35px;
-    margin: 0 10px;
     color: #ffffff;
     text-decoration: none;
     border-radius: 3px;
@@ -76,7 +85,7 @@ nav a.active {
 
 /* Judul halaman */
 .konten h2 {
-    font-size: 32px;
+    font-size: clamp(22px, 3.5vw, 32px);
     color: #111111;
     margin-top: 0;
     margin-bottom: 15px;
@@ -215,8 +224,9 @@ nav a.active {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 400px;
-    max-width: 85%;
+    width: min(400px, 90vw);
+    max-height: 90vh;
+    overflow-y: auto;
     background-color: white;
     border: 2px solid #7d1a21;
     padding: 25px;
@@ -335,6 +345,7 @@ nav a.active {
     z-index: 100;
     align-items: center;
     justify-content: center;
+    padding: 15px;
 }
 
 .lightbox.show {
@@ -384,7 +395,7 @@ nav a.active {
 }
 
 .kartu-anggota {
-    width: 230px;
+    width: min(230px, 75vw);
     padding: 20px;
     background-color: #ffffff;
     border: 2px solid #7d1a21;
@@ -396,6 +407,7 @@ nav a.active {
 .foto-anggota {
     width: 180px;
     height: 180px;
+    max-width: 100%;
     margin: auto;
     border-radius: 50%;
     overflow: hidden;
@@ -431,11 +443,41 @@ nav a.active {
     text-decoration: none;
     padding: 10px;
     cursor: pointer;
+    z-index: 2;
 }
 
 .panah.kiri { left: 15%; }
 .panah.kanan { right: 15%; }
 .panah:hover { color: #0d0d0d; }
+
+
+/* ========================= */
+/* TAMPILAN TABLET */
+/* ========================= */
+
+@media (max-width: 900px) {
+    .container {
+        width: 92%;
+        margin: 20px auto;
+    }
+
+    nav a {
+        padding: 9px 20px;
+    }
+
+    .daftar-profil {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .daftar-galeri {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+        padding: 15px;
+    }
+
+    .panah.kiri { left: 5%; }
+    .panah.kanan { right: 5%; }
+}
 
 
 /* ========================= */
@@ -445,34 +487,77 @@ nav a.active {
 @media (max-width: 600px) {
     .container {
         width: 95%;
+        margin: 12px auto;
+    }
+
+    header {
+        padding: 18px 10px;
+    }
+
+    nav {
+        padding: 10px 8px;
+        gap: 6px;
     }
 
     nav a {
-        padding: 8px 15px;
-        margin: 3px;
+        padding: 8px 14px;
         font-size: 13px;
     }
 
     .konten {
         padding: 20px 15px 40px 15px;
+        min-height: 300px;
     }
 
     .daftar-profil {
         grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
         margin: 10px 0;
     }
 
+    .foto {
+        height: 130px;
+    }
+
     .detail-profil {
-        width: 80%;
+        width: 90vw;
+        padding: 20px 16px;
     }
 
     .daftar-galeri {
         grid-template-columns: repeat(2, 1fr);
-        gap: 25px;
-        padding: 10px;
+        gap: 18px;
+        padding: 8px;
+    }
+
+    .polaroid {
+        padding: 10px 10px 20px;
     }
 
     .polaroid img {
-        height: 130px;
+        height: 120px;
+    }
+
+    .carousel {
+        height: 380px;
+    }
+
+    .foto-anggota {
+        width: 145px;
+        height: 145px;
+    }
+
+    .panah {
+        font-size: 28px;
+        padding: 6px;
+    }
+
+    .panah.kiri { left: 0; }
+    .panah.kanan { right: 0; }
+
+    .lightbox-close {
+        top: 12px;
+        right: 18px;
+        font-size: 32px;
     }
 }
