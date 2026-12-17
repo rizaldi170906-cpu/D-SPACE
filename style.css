@@ -1,0 +1,478 @@
+/* ========================= */
+/* TAMPILAN HALAMAN */
+/* ========================= */
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    margin: 0;
+    padding: 0;
+}
+
+/* Kotak utama */
+.container {
+    width: 85%;
+    max-width: 1100px;
+    margin: 30px auto;
+    background-color: white;
+    border: 1px solid #d1c7b7;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Bagian header */
+header {
+    text-align: center;
+    padding: 25px 15px;
+    background-color: #efe9dc;
+    color: #2b2b2b;
+    border-bottom: 1px solid #dfd7c5;
+}
+
+/* Judul D-SPACE */
+header h1 {
+    font-size: 32px;
+    margin: 0;
+    letter-spacing: 3px;
+    font-weight: bold;
+    color: #222222;
+}
+
+/* Menu navigasi */
+nav {
+    text-align: center;
+    padding: 12px 15px;
+    background-color: #7d1a21;
+    border-bottom: 2px solid #5a1116;
+}
+
+/* Tombol menu */
+nav a {
+    display: inline-block;
+    background-color: transparent;
+    border: none;
+    padding: 10px 35px;
+    margin: 0 10px;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 3px;
+    font-size: 14px;
+    transition: background-color 0.3s ease;
+}
+
+/* Efek hover & menu aktif (otomatis oleh JS) */
+nav a:hover,
+nav a.active {
+    background-color: #0d0d0d;
+    color: #ffffff;
+}
+
+/* Bagian isi */
+.konten {
+    padding: 25px 40px 50px 40px;
+    min-height: 400px;
+    text-align: center;
+    background: radial-gradient(circle, #ffffff 45%, #f2d5d8 100%);
+}
+
+/* Judul halaman */
+.konten h2 {
+    font-size: 32px;
+    color: #111111;
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+/* Paragraf */
+.konten p {
+    max-width: 650px;
+    margin: 0 auto 15px auto;
+    padding: 5px;
+    background-color: transparent;
+    color: #333333;
+    line-height: 1.8;
+    font-size: 15px;
+    text-align: center;
+}
+
+/* Garis merah marun penutup di bawah */
+.container::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 15px;
+    background-color: #7d1a21;
+}
+
+
+/* ========================= */
+/* FITUR PENCARIAN (JS) */
+/* ========================= */
+.search-wrapper {
+    margin: 15px auto 10px;
+    text-align: center;
+}
+
+#cariAnggota {
+    width: 100%;
+    max-width: 340px;
+    padding: 10px 16px;
+    border: 1px solid #d1c7b7;
+    border-radius: 25px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+#cariAnggota:focus {
+    border-color: #7d1a21;
+    box-shadow: 0 0 0 3px rgba(125, 26, 33, 0.15);
+}
+
+
+/* ========================= */
+/* HALAMAN PROFIL */
+/* ========================= */
+
+.daftar-profil {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.kartu-profil {
+    min-width: 0;
+    background-color: #ffffff;
+    border: 1px solid #dfd7c5;
+    padding: 12px;
+    text-align: center;
+    border-radius: 5px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kartu-profil:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+}
+
+.foto {
+    width: 100%;
+    height: 150px;
+    background-color: #efe9dc;
+    border: 1px solid #d1c7b7;
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+
+.foto img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.kartu-profil h3 {
+    color: #7d1a21;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.kartu-profil a {
+    display: inline-block;
+    background-color: #7d1a21;
+    color: white;
+    padding: 8px 15px;
+    text-decoration: none;
+    border: none;
+    border-radius: 4px;
+    font-size: 13px;
+    transition: background-color 0.2s;
+}
+
+.kartu-profil a:hover {
+    background-color: #0d0d0d;
+}
+
+/* Overlay Modal (JS) */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 9;
+}
+
+.modal-overlay.show {
+    display: block;
+}
+
+/* Detail Profil */
+.detail-profil {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 400px;
+    max-width: 85%;
+    background-color: white;
+    border: 2px solid #7d1a21;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+    line-height: 1.8;
+    z-index: 10;
+}
+
+.detail-profil:target,
+.detail-profil.show {
+    display: block;
+}
+
+.foto-besar {
+    width: 130px;
+    height: 130px;
+    margin: auto;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid #7d1a21;
+}
+
+.foto-besar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.detail-profil h3 {
+    text-align: center;
+    color: #7d1a21;
+    margin: 15px;
+}
+
+.detail-profil p {
+    margin: 8px 0;
+    padding: 8px;
+    background-color: #f9f6f0;
+    color: #333333;
+    border-radius: 4px;
+    text-align: left;
+}
+
+.tutup {
+    float: right;
+    color: #7d1a21;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+
+/* ========================= */
+/* HALAMAN GALERI & LIGHTBOX */
+/* ========================= */
+
+.daftar-galeri {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 45px;
+    padding: 25px;
+    margin-top: 20px;
+}
+
+.polaroid {
+    position: relative;
+    background-color: white;
+    padding: 15px 15px 30px;
+    border: 1px solid #dfd7c5;
+    box-shadow: 2px 3px 10px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    transition: transform 0.25s ease, z-index 0.25s ease;
+}
+
+.polaroid:hover {
+    transform: scale(1.05) rotate(0deg) !important;
+    z-index: 5;
+}
+
+.polaroid img {
+    display: block;
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border: 1px solid #efe9dc;
+}
+
+.polaroid p {
+    margin: 15px 0 0;
+    padding: 5px;
+    background-color: white;
+    color: #7d1a21;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.polaroid:nth-child(1) { transform: rotate(-3deg); }
+.polaroid:nth-child(2) { transform: rotate(2deg); }
+.polaroid:nth-child(3) { transform: rotate(-2deg); }
+.polaroid:nth-child(4) { transform: rotate(3deg); }
+.polaroid:nth-child(5) { transform: rotate(-2deg); }
+.polaroid:nth-child(6) { transform: rotate(2deg); }
+.polaroid:nth-child(7) { transform: rotate(-3deg); }
+.polaroid:nth-child(8) { transform: rotate(2deg); }
+.polaroid:nth-child(9) { transform: rotate(-2deg); }
+
+/* Lightbox preview foto (JS) */
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox.show {
+    display: flex;
+}
+
+.lightbox-img {
+    max-width: 90%;
+    max-height: 85vh;
+    border: 4px solid #fff;
+    border-radius: 4px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: #fff;
+    font-size: 40px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+
+/* ========================= */
+/* HALAMAN TENTANG KAMI */
+/* ========================= */
+
+.carousel {
+    position: relative;
+    width: 100%;
+    height: 420px;
+    margin-top: 20px;
+}
+
+.slide {
+    display: none;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+}
+
+.slide.active-slide {
+    display: flex;
+}
+
+.kartu-anggota {
+    width: 230px;
+    padding: 20px;
+    background-color: #ffffff;
+    border: 2px solid #7d1a21;
+    text-align: center;
+    border-radius: 5px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.foto-anggota {
+    width: 180px;
+    height: 180px;
+    margin: auto;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid #7d1a21;
+}
+
+.foto-anggota img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.kartu-anggota h3 {
+    color: #7d1a21;
+    font-size: 17px;
+    margin: 15px 0 5px;
+}
+
+.kartu-anggota p {
+    margin: 5px 0;
+    padding: 5px;
+    color: #333333;
+    background-color: #f9f6f0;
+    border-radius: 4px;
+}
+
+.panah {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #7d1a21;
+    font-size: 35px;
+    text-decoration: none;
+    padding: 10px;
+    cursor: pointer;
+}
+
+.panah.kiri { left: 15%; }
+.panah.kanan { right: 15%; }
+.panah:hover { color: #0d0d0d; }
+
+
+/* ========================= */
+/* TAMPILAN HP */
+/* ========================= */
+
+@media (max-width: 600px) {
+    .container {
+        width: 95%;
+    }
+
+    nav a {
+        padding: 8px 15px;
+        margin: 3px;
+        font-size: 13px;
+    }
+
+    .konten {
+        padding: 20px 15px 40px 15px;
+    }
+
+    .daftar-profil {
+        grid-template-columns: repeat(2, 1fr);
+        margin: 10px 0;
+    }
+
+    .detail-profil {
+        width: 80%;
+    }
+
+    .daftar-galeri {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+        padding: 10px;
+    }
+
+    .polaroid img {
+        height: 130px;
+    }
+}
