@@ -144,8 +144,9 @@ nav a.active {
 /* ========================= */
 
 .daftar-profil {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 15px;
     margin: 20px 0;
 }
